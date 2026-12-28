@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 站共识预测 · 第 362 期</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1b2430;--sub:#5d6a7a;--line:#e2e7ee;--pri:#2f6feb;--pri-bg:#eaf1ff;--ok:#0f8a5f;--ok-bg:#e8f8f1;--warn:#b25a00;--warn-bg:#fff4e5;--err:#b42318;--err-bg:#fdeeec;--union:#5b3fd6;--union-bg:#f2efff;--union-line:#d9d0fb;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:22px 16px 56px}
+header h1{font-size:21px;margin:0 0 6px;letter-spacing:.3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header p{margin:0;color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px;box-shadow:0 1px 2px rgba(16,24,40,.03)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.bar form{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px;color:var(--ink)}
+button{padding:7px 14px;border:0;border-radius:8px;background:var(--pri);color:#fff;font-size:14px;cursor:pointer}
+.pill{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--sub);background:#fafbfc;white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:#bfe3d4;background:var(--ok-bg)}
+.pill.pri{color:var(--pri);border-color:#c9dafc;background:var(--pri-bg)}
+.hero{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:660px){.hero{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:linear-gradient(180deg,#fbfcff,#fff)}
+.stat .k{font-size:12px;color:var(--sub);margin-bottom:4px}
+.stat .v{font-size:26px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat .v.sm{font-size:20px}
+.stat .n{font-size:12px;color:var(--sub);margin-top:2px}
+.sec-title{font-size:13px;font-weight:600;color:var(--sub);margin:18px 0 8px;letter-spacing:.3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:34px;height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:#fafbfc;font-size:14px;font-variant-numeric:tabular-nums;font-weight:600}
+.chip small{font-size:10px;font-weight:400;opacity:.8}
+.chip.main{background:var(--pri-bg);border-color:#c9dafc;color:var(--pri)}
+.chip.keep{background:var(--ok-bg);border-color:#bfe3d4;color:var(--ok)}
+.chip.tail{background:var(--warn-bg);border-color:#f3d7a8;color:var(--warn)}
+.chip.union{background:var(--union-bg);border-color:var(--union-line);color:var(--union)}
+.muted{color:var(--sub);font-size:13px}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:0 28px}
+@media (max-width:660px){.two{grid-template-columns:1fr}}
+dl.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;margin:0;font-size:13px}
+dl.kv dt{color:var(--sub)}
+dl.kv dd{margin:0;word-break:break-all}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--sub);font-size:13px}
+pre{background:#0f172a;color:#dbe4f0;border-radius:10px;padding:14px;font-size:12px;line-height:1.55;overflow:auto;max-height:460px;white-space:pre-wrap;word-break:break-all;margin:10px 0 0}
+a{color:var(--pri)}
+.errbox{border:1px solid #f2c3bd;background:var(--err-bg);color:var(--err);border-radius:12px;padding:14px 16px;font-size:14px;word-break:break-word}
+footer.note{color:var(--sub);font-size:12px;margin-top:18px;line-height:1.8}
+code{background:#eef1f5;border-radius:5px;padding:1px 5px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>15 站共识预测 <span class="pill pri">只读展示</span></h1>
+    <p>数据来源：仓库 <code>data/15站汇总.csv</code>（15 站当期预测汇总，净表口径）。抓取与入库由 GitHub Actions 每天北京时间 17:00 / 17:30 / 18:00 自动执行；本页只读取仓库数据展示，不抓取、不写任何文件。开奖属独立随机事件，以下为当期数据统计共识，不构成必中预测。</p>
+  </header>
+
+  <div class="card bar">
+    <label for="period" class="muted">期号</label><select id="period" onchange="location.href='period_'+this.value+'.html'"><option value="362" selected>第 362 期（最新）</option></select><span class="pill ok">最新期 362</span>
+    <span class="muted">数据文件修改于 2026-12-29 02:00:59</span>
+  </div>
+
+    <div class="card">
+    <div class="hero">
+      <div class="stat"><div class="k">第一肖</div><div class="v">蛇</div><div class="n">票权 11.7548</div></div>
+      <div class="stat"><div class="k">第二肖</div><div class="v">兔</div><div class="n">票权 9.9365</div></div>
+      <div class="stat"><div class="k">票差</div><div class="v sm">1.8183</div><div class="n">第一 − 第二</div></div>
+      <div class="stat"><div class="k">双肖并行</div><div class="v sm">兔</div><div class="n">票差 &lt; 3 时启用</div></div>
+    </div>
+
+    <div class="two">
+      <div>
+        <div class="sec-title">前五肖（含票权）</div>
+        <div class="chips"><span class="chip main">蛇<small>11.75</small></span><span class="chip main">兔<small>9.94</small></span><span class="chip main">猴<small>9.40</small></span><span class="chip main">鼠<small>9.12</small></span><span class="chip main">马<small>8.40</small></span></div>
+      </div>
+      <div>
+        <div class="sec-title">前 4 尾</div>
+        <div class="chips"><span class="chip tail">1</span><span class="chip tail">4</span><span class="chip tail">2</span><span class="chip tail">5</span></div>
+        <div class="sec-title">杀肖（有效） / 杀码（共识）</div>
+        <div class="muted">杀肖：牛、猪、羊、虎、鸡、龙<br>杀码：1 2 3 8 9</div>
+      </div>
+    </div>
+
+    <div class="sec-title">主池（21 码）</div>
+    <div class="chips"><span class="chip main">1</span><span class="chip main">2</span><span class="chip main">4</span><span class="chip main">7</span><span class="chip main">11</span><span class="chip main">13</span><span class="chip main">14</span><span class="chip main">16</span><span class="chip main">19</span><span class="chip main">23</span><span class="chip main">25</span><span class="chip main">26</span><span class="chip main">28</span><span class="chip main">31</span><span class="chip main">35</span><span class="chip main">37</span><span class="chip main">38</span><span class="chip main">40</span><span class="chip main">43</span><span class="chip main">47</span><span class="chip main">49</span></div>
+
+    <div class="sec-title">杀后池（19 码）</div>
+    <div class="chips"><span class="chip keep">4</span><span class="chip keep">7</span><span class="chip keep">11</span><span class="chip keep">13</span><span class="chip keep">14</span><span class="chip keep">16</span><span class="chip keep">19</span><span class="chip keep">23</span><span class="chip keep">25</span><span class="chip keep">26</span><span class="chip keep">28</span><span class="chip keep">31</span><span class="chip keep">35</span><span class="chip keep">37</span><span class="chip keep">38</span><span class="chip keep">40</span><span class="chip keep">43</span><span class="chip keep">47</span><span class="chip keep">49</span></div>
+
+    <div class="sec-title">尾收敛（6 码）</div>
+    <div class="chips"><span class="chip tail">4</span><span class="chip tail">11</span><span class="chip tail">14</span><span class="chip tail">25</span><span class="chip tail">31</span><span class="chip tail">35</span></div>
+
+    <div class="sec-title">并集备选池（8 码）</div>
+    <div class="chips"><span class="chip union">4</span><span class="chip union">11</span><span class="chip union">16</span><span class="chip union">23</span><span class="chip union">28</span><span class="chip union">35</span><span class="chip union">40</span><span class="chip union">47</span></div>
+
+    <div class="card" style="margin-top:18px;box-shadow:none;background:#fafbfc">
+      <dl class="kv"><dt>参与站点</dt><dd>15 站 / 207 行当期有效数据</dd><dt>票权口径</dt><dd>norm=True · dedup=False</dd><dt>数据文件</dt><dd>data/15站汇总.csv（修改时间 2026-12-29 02:00:59）</dd><dt>计算方式</dt><dd>静态生成于 2026-12-29 02:53:07（Actions 成功后自动重建）</dd><dt>JSON 接口</dt><dd><a href="api/prediction_362.json">api/prediction_362.json</a></dd></dl>
+    </div>
+  </div>
+
+  <details>
+    <summary>查看预测原始 JSON（30 个键）</summary>
+    <pre>{
+ &quot;period&quot;: 362,
+ &quot;source&quot;: &quot;C:\\Users\\i\\WorkBuddy\\2026-12-18-14-36-31\\cloud_repo\\data\\15站汇总.csv&quot;,
+ &quot;site_count&quot;: 15,
+ &quot;raw_rows&quot;: 207,
+ &quot;vote_mode&quot;: {
+  &quot;dedup&quot;: false,
+  &quot;norm&quot;: true
+ },
+ &quot;top_zod&quot;: &quot;蛇&quot;,
+ &quot;top_cnt&quot;: 11.7548,
+ &quot;second_zod&quot;: &quot;兔&quot;,
+ &quot;second_cnt&quot;: 9.9365,
+ &quot;third_zod&quot;: &quot;猴&quot;,
+ &quot;third_cnt&quot;: 9.3968,
+ &quot;vote_gap&quot;: 1.8183,
+ &quot;dual_zod&quot;: &quot;兔&quot;,
+ &quot;top5_zod&quot;: [
+  &quot;蛇&quot;,
+  &quot;兔&quot;,
+  &quot;猴&quot;,
+  &quot;鼠&quot;,
+  &quot;马&quot;
+ ],
+ &quot;top5_cnt&quot;: [
+  11.7548,
+  9.9365,
+  9.3968,
+  9.123,
+  8.404
+ ],
+ &quot;zod_vote&quot;: {
+  &quot;蛇&quot;: 11.7548,
+  &quot;兔&quot;: 9.9365,
+  &quot;猴&quot;: 9.3968,
+  &quot;鼠&quot;: 9.123,
+  &quot;马&quot;: 8.404,
+  &quot;龙&quot;: 8.2317,
+  &quot;狗&quot;: 7.769,
+  &quot;羊&quot;: 7.0095,
+  &quot;鸡&quot;: 5.2063,
+  &quot;猪&quot;: 3.8817,
+  &quot;虎&quot;: 3.6976,
+  &quot;牛&quot;: 2.5889
+ },
+ &quot;zod_weight&quot;: 0.135112,
+ &quot;pool_source&quot;: &quot;当期本肖关联号码 ∪ 第2-5肖当期关联号码(前5肖扩容) ∪ 前五肖完整号码集合(号码层兜底) ∪ 第二肖当期关联号码(票差&lt;3双肖并行)&quot;,
+ &quot;pool_main&quot;: [
+  1,
+  2,
+  4,
+  7,
+  11,
+  13,
+  14,
+  16,
+  19,
+  23,
+  25,
+  26,
+  28,
+  31,
+  35,
+  37,
+  38,
+  40,
+  43,
+  47,
+  49
+ ],
+ &quot;pool_after_kill&quot;: [
+  4,
+  7,
+  11,
+  13,
+  14,
+  16,
+  19,
+  23,
+  25,
+  26,
+  28,
+  31,
+  35,
+  37,
+  38,
+  40,
+  43,
+  47,
+  49
+ ],
+ &quot;pool_tail&quot;: [
+  4,
+  11,
+  14,
+  25,
+  31,
+  35
+ ],
+ &quot;kill_zod_consensus&quot;: [
+  &quot;牛&quot;,
+  &quot;猪&quot;,
+  &quot;猴&quot;,
+  &quot;羊&quot;,
+  &quot;虎&quot;,
+  &quot;鸡&quot;,
+  &quot;鼠&quot;,
+  &quot;龙&quot;
+ ],
+ &quot;kill_zod_effective&quot;: [
+  &quot;牛&quot;,
+  &quot;猪&quot;,
+  &quot;羊&quot;,
+  &quot;虎&quot;,
+  &quot;鸡&quot;,
+  &quot;龙&quot;
+ ],
+ &quot;kill_num_consensus&quot;: [
+  1,
+  2,
+  3,
+  8,
+  9
+ ],
+ &quot;top4_tails&quot;: [
+  1,
+  4,
+  2,
+  5
+ ],
+ &quot;tail_vote&quot;: {
+  &quot;1&quot;: 3,
+  &quot;7&quot;: 2,
+  &quot;4&quot;: 3,
+  &quot;2&quot;: 3,
+  &quot;5&quot;: 3,
+  &quot;8&quot;: 3,
+  &quot;0&quot;: 2,
+  &quot;6&quot;: 1,
+  &quot;9&quot;: 1
+ },
+ &quot;num_probs_pool&quot;: {
+  &quot;38&quot;: 0.113373,
+  &quot;4&quot;: 0.049257,
+  &quot;7&quot;: 0.049257,
+  &quot;11&quot;: 0.049257,
+  &quot;13&quot;: 0.049257,
+  &quot;14&quot;: 0.049257,
+  &quot;16&quot;: 0.049257,
+  &quot;19&quot;: 0.049257,
+  &quot;23&quot;: 0.049257,
+  &quot;25&quot;: 0.049257,
+  &quot;26&quot;: 0.049257,
+  &quot;28&quot;: 0.049257,
+  &quot;31&quot;: 0.049257,
+  &quot;35&quot;: 0.049257,
+  &quot;37&quot;: 0.049257,
+  &quot;40&quot;: 0.049257,
+  &quot;43&quot;: 0.049257,
+  &quot;47&quot;: 0.049257,
+  &quot;49&quot;: 0.049257
+ },
+ &quot;union_pool&quot;: [
+  4,
+  11,
+  16,
+  23,
+  28,
+  35,
+  40,
+  47
+ ],
+ &quot;union_probs&quot;: {
+  &quot;4&quot;: 0.125,
+  &quot;16&quot;: 0.125,
+  &quot;28&quot;: 0.125,
+  &quot;40&quot;: 0.125,
+  &quot;11&quot;: 0.125,
+  &quot;23&quot;: 0.125,
+  &quot;35&quot;: 0.125,
+  &quot;47&quot;: 0.125
+ },
+ &quot;robust_third_zod&quot;: &quot;猴&quot;
+}</pre>
+  </details>
+
+  <footer class="note">
+    数据更新：<code>data/15站汇总.csv</code> 每次由 Actions 成功后自动重建本静态页并发布（Cloudflare Pages 等静态托管）。<br>
+    接口：<code>api/prediction.json</code>（最新期） · <code>api/prediction_&lt;期号&gt;.json</code> · <code>api/periods.json</code>　|　各期页面：<code>period_&lt;期号&gt;.html</code>　|　数据起点：第 362 期（361 期及以前已移除）。
+  </footer>
+</div>
+</body>
+</html>
