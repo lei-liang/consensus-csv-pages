@@ -3,7 +3,7 @@
  "period": 362,
  "prediction": {
   "period": 362,
-  "source": "C:\\Users\\i\\WorkBuddy\\2026-12-18-14-36-31\\cloud_repo\\data\\15站汇总.csv",
+  "source": "/home/runner/work/consensus-csv/consensus-csv/data/15站汇总.csv",
   "site_count": 15,
   "raw_rows": 207,
   "vote_mode": {
@@ -231,13 +231,13 @@
  },
  "meta": {
   "source": "data/15站汇总.csv",
-  "csv_mtime": "2026-12-29 02:00:59",
-  "compute_sec": 0.005,
-  "computed_at": "2026-12-29 16:37:59",
+  "csv_mtime": "2026-12-29 17:06:22",
+  "compute_sec": 0.002,
+  "computed_at": "2026-12-29 17:06:22",
   "timezone": "Asia/Shanghai (UTC+8)",
   "cached": false,
   "static": true,
-  "generated_at": "2026-12-29 16:37:59"
+  "generated_at": "2026-12-29 17:06:22"
  },
  "static": true
 }
