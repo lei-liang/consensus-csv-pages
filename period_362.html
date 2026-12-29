@@ -54,7 +54,7 @@ code{background:#eef1f5;border-radius:5px;padding:1px 5px;font-size:12px}
 <div class="wrap">
   <header>
     <h1>15 站共识预测 <span class="pill pri">只读展示</span></h1>
-    <p>数据来源：仓库 <code>data/15站汇总.csv</code>（15 站当期预测汇总，净表口径）。抓取与入库由 GitHub Actions 每天北京时间 17:00 / 17:30 / 18:00 自动执行；本页只读取仓库数据展示，不抓取、不写任何文件。开奖属独立随机事件，以下为当期数据统计共识，不构成必中预测。</p>
+    <p>数据来源：仓库 <code>data/15站汇总.csv</code>（15 站当期预测汇总，净表口径）。抓取与入库由 GitHub Actions 每天北京时间 16:00 / 16:30 / 17:00 自动执行；本页只读取仓库数据展示，不抓取、不写任何文件。开奖属独立随机事件，以下为当期数据统计共识，不构成必中预测。</p>
   </header>
 
   <div class="card bar">
@@ -96,12 +96,12 @@ code{background:#eef1f5;border-radius:5px;padding:1px 5px;font-size:12px}
     <div class="chips"><span class="chip union">4</span><span class="chip union">11</span><span class="chip union">16</span><span class="chip union">23</span><span class="chip union">28</span><span class="chip union">35</span><span class="chip union">40</span><span class="chip union">47</span></div>
 
     <div class="card" style="margin-top:18px;box-shadow:none;background:#fafbfc">
-      <dl class="kv"><dt>参与站点</dt><dd>15 站 / 207 行当期有效数据</dd><dt>票权口径</dt><dd>norm=True · dedup=False</dd><dt>数据文件</dt><dd>data/15站汇总.csv（修改时间 2026-12-29 02:00:59）</dd><dt>计算方式</dt><dd>静态生成于 2026-12-29 02:53:07（Actions 成功后自动重建）</dd><dt>JSON 接口</dt><dd><a href="api/prediction_362.json">api/prediction_362.json</a></dd></dl>
+      <dl class="kv"><dt>参与站点</dt><dd>15 站 / 207 行当期有效数据</dd><dt>票权口径</dt><dd>norm=True · dedup=False</dd><dt>模型口径</dt><dd>概率=consensus · 指纹=2e75c9bbaef74080 · 号码概率区分度=84.2%</dd><dt>数据文件</dt><dd>data/15站汇总.csv（修改时间 2026-12-29 02:00:59）</dd><dt>计算方式</dt><dd>静态生成于 2026-12-29 15:27:03（Actions 成功后自动重建）</dd><dt>JSON 接口</dt><dd><a href="api/prediction_362.json">api/prediction_362.json</a></dd></dl>
     </div>
   </div>
 
   <details>
-    <summary>查看预测原始 JSON（30 个键）</summary>
+    <summary>查看预测原始 JSON（35 个键）</summary>
     <pre>{
  &quot;period&quot;: 362,
  &quot;source&quot;: &quot;C:\\Users\\i\\WorkBuddy\\2026-12-18-14-36-31\\cloud_repo\\data\\15站汇总.csv&quot;,
@@ -111,6 +111,50 @@ code{background:#eef1f5;border-radius:5px;padding:1px 5px;font-size:12px}
   &quot;dedup&quot;: false,
   &quot;norm&quot;: true
  },
+ &quot;prob_mode&quot;: &quot;consensus&quot;,
+ &quot;prob_params&quot;: {
+  &quot;alpha&quot;: 1.0,
+  &quot;beta&quot;: 0.5
+ },
+ &quot;prob_detail&quot;: {
+  &quot;mode&quot;: &quot;consensus&quot;,
+  &quot;alpha&quot;: 1.0,
+  &quot;beta&quot;: 0.5,
+  &quot;zod_score&quot;: {
+   &quot;牛&quot;: 0.220242,
+   &quot;龙&quot;: 0.70029,
+   &quot;蛇&quot;: 1.0,
+   &quot;马&quot;: 0.714942,
+   &quot;猴&quot;: 0.799406,
+   &quot;猪&quot;: 0.330228,
+   &quot;兔&quot;: 0.845318,
+   &quot;虎&quot;: 0.314564,
+   &quot;狗&quot;: 0.660928,
+   &quot;鼠&quot;: 0.776112,
+   &quot;羊&quot;: 0.596314,
+   &quot;鸡&quot;: 0.442914
+  },
+  &quot;tail_score&quot;: {
+   &quot;1&quot;: 1.0,
+   &quot;7&quot;: 0.666667,
+   &quot;4&quot;: 1.0,
+   &quot;2&quot;: 1.0,
+   &quot;5&quot;: 1.0,
+   &quot;8&quot;: 1.0,
+   &quot;0&quot;: 0.666667,
+   &quot;6&quot;: 0.333333,
+   &quot;9&quot;: 0.333333
+  }
+ },
+ &quot;prob_metrics&quot;: {
+  &quot;distinct_ratio&quot;: 0.8421,
+  &quot;top1&quot;: &quot;14&quot;,
+  &quot;top1_share&quot;: 0.06873,
+  &quot;top1_margin&quot;: 1.0,
+  &quot;entropy&quot;: 0.9936,
+  &quot;n&quot;: 19
+ },
+ &quot;model_fingerprint&quot;: &quot;2e75c9bbaef74080&quot;,
  &quot;top_zod&quot;: &quot;蛇&quot;,
  &quot;top_cnt&quot;: 11.7548,
  &quot;second_zod&quot;: &quot;兔&quot;,
@@ -244,25 +288,25 @@ code{background:#eef1f5;border-radius:5px;padding:1px 5px;font-size:12px}
   &quot;9&quot;: 1
  },
  &quot;num_probs_pool&quot;: {
-  &quot;38&quot;: 0.113373,
-  &quot;4&quot;: 0.049257,
-  &quot;7&quot;: 0.049257,
-  &quot;11&quot;: 0.049257,
-  &quot;13&quot;: 0.049257,
-  &quot;14&quot;: 0.049257,
-  &quot;16&quot;: 0.049257,
-  &quot;19&quot;: 0.049257,
-  &quot;23&quot;: 0.049257,
-  &quot;25&quot;: 0.049257,
-  &quot;26&quot;: 0.049257,
-  &quot;28&quot;: 0.049257,
-  &quot;31&quot;: 0.049257,
-  &quot;35&quot;: 0.049257,
-  &quot;37&quot;: 0.049257,
-  &quot;40&quot;: 0.049257,
-  &quot;43&quot;: 0.049257,
-  &quot;47&quot;: 0.049257,
-  &quot;49&quot;: 0.049257
+  &quot;14&quot;: 0.06873,
+  &quot;38&quot;: 0.06873,
+  &quot;4&quot;: 0.062388,
+  &quot;28&quot;: 0.062388,
+  &quot;11&quot;: 0.060526,
+  &quot;35&quot;: 0.060526,
+  &quot;31&quot;: 0.059585,
+  &quot;25&quot;: 0.057126,
+  &quot;40&quot;: 0.054148,
+  &quot;47&quot;: 0.052532,
+  &quot;7&quot;: 0.051715,
+  &quot;26&quot;: 0.050802,
+  &quot;37&quot;: 0.049581,
+  &quot;16&quot;: 0.046115,
+  &quot;19&quot;: 0.044043,
+  &quot;49&quot;: 0.042225,
+  &quot;23&quot;: 0.037168,
+  &quot;43&quot;: 0.03659,
+  &quot;13&quot;: 0.03508
  },
  &quot;union_pool&quot;: [
   4,
