@@ -54,7 +54,7 @@
    "entropy": 0.9964,
    "n": 20
   },
-  "model_fingerprint": "e1d32900915ac4f8",
+  "model_fingerprint": "89609af98a4da481",
   "top_zod": "羊",
   "top_cnt": 12.5294,
   "second_zod": "蛇",
@@ -233,14 +233,14 @@
  },
  "meta": {
   "source": "data/15站汇总.csv",
-  "csv_mtime": "2027-01-01 18:56:13",
-  "compute_sec": 0.024,
+  "csv_mtime": "2027-01-01 18:59:06",
+  "compute_sec": 0.005,
   "predicted_at": "2027-01-01 18:21:35",
-  "computed_at": "2027-01-01 18:56:14",
+  "computed_at": "2027-01-01 18:59:07",
   "timezone": "Asia/Shanghai (UTC+8)",
   "cached": false,
   "static": true,
-  "generated_at": "2027-01-01 18:56:14"
+  "generated_at": "2027-01-01 18:59:07"
  },
  "static": true
 }
