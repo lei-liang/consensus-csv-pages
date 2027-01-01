@@ -1,19 +1,13 @@
 {
  "ok": true,
  "periods": [
-  365,
-  364,
-  363,
-  362
+  "001"
  ],
- "latest": 365,
- "min_period": 362,
+ "latest": "001",
+ "min_period": 1,
  "static": true,
- "generated_at": "2026-12-31 16:16:54",
+ "generated_at": "2027-01-01 18:20:07",
  "pages": [
-  "period_365.html",
-  "period_364.html",
-  "period_363.html",
-  "period_362.html"
+  "period_001.html"
  ]
 }
