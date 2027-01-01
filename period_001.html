@@ -94,7 +94,7 @@ code{background:#eef1f5;border-radius:5px;padding:1px 5px;font-size:12px}
   </header>
 
   <div class="card bar">
-    <span class="switch"><label for="period" class="muted">期号</label><select id="period" onchange="location.href='period_'+this.value+'.html'"><option value="001" selected>第 001 期（最新）</option></select></span><span class="pill ok">最新期 001</span>
+    <span class="switch"><label for="period" class="muted">期号</label><select id="period" onchange="var v=this.value;location.href=/^\d{3}$/.test(v)?('period_'+v+'.html'):('history_'+v.replace('-','_')+'.html')"><option value="001" selected>第 001 期（最新）</option><option value="2026-365">2026 年 第 365 期</option><option value="2026-364">2026 年 第 364 期</option><option value="2026-363">2026 年 第 363 期</option><option value="2026-362">2026 年 第 362 期</option></select></span><span class="pill ok">最新期 001</span>
     <span class="muted">预测数据更新于 2027-01-01 18:21:35</span>
   </div>
 
@@ -133,7 +133,7 @@ code{background:#eef1f5;border-radius:5px;padding:1px 5px;font-size:12px}
     <div class="chips"><span class="chip union">2</span><span class="chip union">3</span><span class="chip union">14</span><span class="chip union">15</span><span class="chip union">26</span><span class="chip union">27</span><span class="chip union">38</span><span class="chip union">39</span></div>
 
     <div class="card" style="margin-top:18px;box-shadow:none;background:#fafbfc">
-      <dl class="kv"><dt>参与站点</dt><dd>15 站 / 186 行当期有效数据</dd><dt>票权口径</dt><dd>norm=True · dedup=False</dd><dt>模型口径</dt><dd>概率=consensus · 指纹=89609af98a4da481 · 号码概率区分度=65.0%</dd><dt>数据文件</dt><dd>data/15站汇总.csv（预测数据更新于 2027-01-01 18:21:35）</dd><dt>计算方式</dt><dd>静态生成于 2027-01-01 18:59:07（Actions 成功后自动重建）</dd><dt>JSON 接口</dt><dd><a href="api/prediction_001.json">api/prediction_001.json</a></dd></dl>
+      <dl class="kv"><dt>参与站点</dt><dd>15 站 / 186 行当期有效数据</dd><dt>票权口径</dt><dd>norm=True · dedup=False</dd><dt>模型口径</dt><dd>概率=consensus · 指纹=89609af98a4da481 · 号码概率区分度=65.0%</dd><dt>数据文件</dt><dd>data/15站汇总.csv（预测数据更新于 2027-01-01 18:21:35）</dd><dt>计算方式</dt><dd>静态生成于 2027-01-01 19:06:36（Actions 成功后自动重建）</dd><dt>JSON 接口</dt><dd><a href="api/prediction_001.json">api/prediction_001.json</a></dd></dl>
     </div>
   </div>
 
