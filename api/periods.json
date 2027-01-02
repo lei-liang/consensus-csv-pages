@@ -1,13 +1,15 @@
 {
  "ok": true,
  "periods": [
+  "002",
   "001"
  ],
- "latest": "001",
+ "latest": "002",
  "min_period": 1,
  "static": true,
- "generated_at": "2027-01-01 19:06:36",
+ "generated_at": "2027-01-02 16:00:26",
  "pages": [
+  "period_002.html",
   "period_001.html"
  ],
  "history": [
