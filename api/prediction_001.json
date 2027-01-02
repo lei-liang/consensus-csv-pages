@@ -233,14 +233,14 @@
  },
  "meta": {
   "source": "data/15站汇总.csv",
-  "csv_mtime": "2027-01-02 18:53:49",
-  "compute_sec": 0.001,
+  "csv_mtime": "2027-01-02 19:04:21",
+  "compute_sec": 0.002,
   "predicted_at": "2027-01-01 18:21:35",
-  "computed_at": "2027-01-02 18:53:49",
+  "computed_at": "2027-01-02 19:04:22",
   "timezone": "Asia/Shanghai (UTC+8)",
   "cached": false,
   "static": true,
-  "generated_at": "2027-01-02 18:53:49"
+  "generated_at": "2027-01-02 19:04:22"
  },
  "static": true
 }
